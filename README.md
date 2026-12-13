@@ -21,6 +21,7 @@ People, places, things, search, clean up and an encrypted safe, all worked out o
 - [PM view](#pm-view): the problem, who it's for, principles, every feature, decisions and roadmap
 - [Developer view](#developer-view): stack, architecture, interesting problems, build and test
 - [FDE view](#fde-view): deploying, updating, supporting and troubleshooting it on real phones
+- [Contact](#contact)
 - [Credits and licences](#credits-and-licences)
 
 ## What it does
@@ -418,6 +419,16 @@ ML Kit's telemetry is stripped by R8 in release builds (`proguard-rules.pro`, pi
 - **A Google Play build would need changes:** no self-updater or `REQUEST_INSTALL_PACKAGES`, an AAB, declarations for `MANAGE_MEDIA` and the foreground services, a Data safety form and privacy policy, and a review of the disguise feature against Play's policies.
 
 ---
+
+## Contact
+
+Built by **Aditya Pandey**. Questions, feedback or bug reports are welcome:
+
+- LinkedIn: [adityapandey78](https://www.linkedin.com/in/adityapandey78)
+- Email: [adityapandey.2402@gmail.com](mailto:adityapandey.2402@gmail.com)
+- Bugs and ideas: [open an issue](https://github.com/adityapandey78/album/issues)
+
+The same links are in the app under Settings → About.
 
 ## Credits and licences
 
