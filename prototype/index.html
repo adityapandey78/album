@@ -3697,33 +3697,6 @@ body { overflow: hidden; background: var(--surface-high); }
     </div>`;
   }
 
-  /* ---------- the desktop side panel ---------- */
-  function Panel() {
-    var app = useApp(), ap = app.ap;
-    function setAp(key) { return function (v) { var o = {}; o[key] = v; app.setAp(o); }; }
-    return html`<aside class="panel" aria-label="Design lab">
-      <div class="panel__head"><${A.Logo} size=${30}/><${A.Badge} tone="soft">Design lab</${A.Badge}></div>
-      <p class="body al-muted">A working model of Album. Switch any option; the phone changes at once. On a phone, the same lab is in Settings.</p>
-      <${DesignLabControls} preview=${false}/>
-      <${Group} title="Appearance">
-        <${ChipRow} label="Theme" value=${ap.theme} options=${[['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['dim', 'Dim']]} onChange=${setAp('theme')}/>
-        <div class="srow srow--chips"><span class="srow__text"><span class="body srow__label">Accent</span></span><${A.AccentPicker} value=${ap.accent} onChange=${setAp('accent')}/></div>
-        <${ChipRow} label="Font" value=${ap.font || 'album'} options=${FONTS} onChange=${setAp('font')}/>
-        <${ChipRow} label="Look" value=${ap.look} options=${[['air', 'Air'], ['edge', 'Edge'], ['soft', 'Soft']]} onChange=${setAp('look')}/>
-        <${ChipRow} label="Gallery style" value=${ap.layout} options=${[['grid', 'Grid'], ['justified', 'Justified'], ['mosaic', 'Mosaic']]} onChange=${setAp('layout')}/>
-      <//>
-      <${Group} title="Jump to"><div class="grp__pad"><${JumpList}/></div><//>
-      <ul class="tips body">
-        <li>In a video: hold for 2× speed, double-tap a side to skip 10 s, drag the timeline to scrub.</li>
-        <li>Scroll the Library: the bottom bar shrinks to the current tab and search, still in reach.</li>
-        <li>Swipe a message sideways (or the island up) to dismiss it.</li>
-        <li>Long-press a photo, then drag to select a run. Tap a date to select the day.</li>
-        <li>Drag from the left edge of the phone to go back.</li>
-      </ul>
-      <button type="button" class="reset label" onClick=${app.reset}>Reset the demo</button>
-    </aside>`;
-  }
-
   /* ---------- state ---------- */
   var SETTINGS = { strip: true, confirm: true, haptics: true, hdr: true, still: null, tabStyle: 'depth', slowmo: false,
     barStyle: 'dot', barScroll: 'shrink', forYou: 'calm', videoStyle: 'clean', settingsStyle: 'grouped', feedback: 'chip', autoplay: true, startMuted: true };
@@ -4025,7 +3998,7 @@ body { overflow: hidden; background: var(--surface-high); }
       setViewerIndex: function (i) { setViewer(function (v) { return Object.assign({}, v, { index: i, origin: null }); }); },
       removeFromViewer: function (id) { setViewer(function (v) { var l = v.list.filter(function (p) { return p.id !== id; }); return Object.assign({}, v, { list: l, index: Math.min(v.index, l.length - 1) }); }); }
     };
-    return html`<${Ctx.Provider} value=${app}><div class="stage"><${Phone}/><${Panel}/></div></${Ctx.Provider}>`;
+    return html`<${Ctx.Provider} value=${app}><div class="stage"><${Phone}/></div></${Ctx.Provider}>`;
   }
 
   // Any script error shows on screen, so a broken tap is visible instead of silent.
