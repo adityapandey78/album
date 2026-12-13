@@ -10,10 +10,14 @@ People, places, things, search, clean up and an encrypted safe, all worked out o
 
 **Version history:** see [CHANGELOG.md](CHANGELOG.md).
 
+![Album: Library, For you, Search, Browse and Clean up](docs/screenshots/hero.png)
+
 ## Contents
 
 - [What it does](#what-it-does)
+- [Screenshots](#screenshots)
 - [Install](#install)
+- [PM view](#pm-view): the problem, who it's for, principles, every feature, decisions and roadmap
 - [Developer view](#developer-view): stack, architecture, interesting problems, build and test
 - [FDE view](#fde-view): deploying, updating, supporting and troubleshooting it on real phones
 - [Credits and licences](#credits-and-licences)
@@ -32,6 +36,16 @@ People, places, things, search, clean up and an encrypted safe, all worked out o
 | Backup | Incremental local backup to an SD card, USB drive or folder; never deletes on the drive |
 | Look | Light, Dark (true black) or Dim, six accents, three looks, five fonts, a Design lab to try bar, message and transition styles |
 
+## Screenshots
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/library.png" width="200" alt="Library"><br>**Library** | <img src="docs/screenshots/viewer.png" width="200" alt="Viewer"><br>**Viewer** | <img src="docs/screenshots/for-you.png" width="200" alt="For you"><br>**For you** | <img src="docs/screenshots/collections.png" width="200" alt="Collections"><br>**Collections** |
+| <img src="docs/screenshots/search.png" width="200" alt="Search"><br>**Describe-it search** | <img src="docs/screenshots/browse-dark.png" width="200" alt="Browse in dark mode"><br>**People, places, things** | <img src="docs/screenshots/clean-up.png" width="200" alt="Clean up"><br>**Clean up** | <img src="docs/screenshots/private-safe.png" width="200" alt="Private safe PIN"><br>**Private safe** |
+| <img src="docs/screenshots/selecting.png" width="200" alt="Selecting photos"><br>**Select** | <img src="docs/screenshots/confirm-delete.png" width="200" alt="Delete confirmation"><br>**One-hand confirm** | <img src="docs/screenshots/for-you-dark.png" width="200" alt="For you in dark mode"><br>**True-black dark mode** | <img src="docs/screenshots/settings.png" width="200" alt="Settings"><br>**Settings** |
+
+<sub>Screens are rendered from Album's interactive design prototype, the spec the app is built to. The photos in them are illustrated stand-ins, not real photos.</sub>
+
 ## Install
 
 Get the latest APK from **[Releases](https://github.com/adityapandey78/album/releases/latest)**: open it on the phone, tap the `.apk`, and allow "Install unknown apps" when asked.
@@ -39,6 +53,152 @@ Get the latest APK from **[Releases](https://github.com/adityapandey78/album/rel
 After that, update from inside the app: **Settings → About → Updates → Check for updates**. Album downloads and checks the new version itself, then Android asks you to confirm.
 
 Needs Android 13 or newer on a 64-bit ARM phone (`arm64-v8a`, which is nearly every phone sold since 2019).
+
+---
+
+## PM view
+
+### The problem
+
+Phones hold thousands of photos, and the galleries on them make you pick one of two trade-offs:
+
+- **Cloud galleries** are smart (faces, search, memories), but they work by uploading your library and want an account.
+- **Offline galleries** keep everything on the phone, but they're folder browsers: no people, no search by what's in a photo, no clean up.
+
+Album's bet: a modern phone is fast enough to do the smart parts itself. The result is a gallery with the polish of a phone maker's own app and the intelligence of a cloud one, without a single photo leaving the phone and at ₹0 running cost.
+
+### Who it's for
+
+| User | What they need | What Album gives them |
+|---|---|---|
+| **The private user** | Smart features without handing their library to a cloud | People, places, things and search, all on the phone; no account, no analytics |
+| **The overflowing phone** | Free up space without losing anything important | Clean up that suggests, never deletes on its own, keeps the original and the best shot, and has a 30-day Undo |
+| **The shared phone** | Keep some photos away from people who borrow the phone | Private safe, hidden people and albums, a privacy PIN, ID cards kept apart, and an app disguise |
+| **The Indian WhatsApp-heavy library** | Make sense of forwards, screenshots and documents | WhatsApp detection and dates from file names, text search in screenshots and receipts, ID photo protection, Indian place names down to the area |
+
+### Product principles
+
+1. **Nothing leaves the phone.** Every feature has to work offline, on free on-device models. The network is used only when the user taps Update or turns on describe-it search.
+2. **Fast is a feature.** The bar: open in under half a second, scroll at 120/144 Hz, never show a spinner for your own photos.
+3. **Never lose a photo.** Trash with Undo everywhere, originals never re-encoded, the safe deletes originals only after a verified copy, backup only ever adds.
+4. **Precision over recall for anything smart.** A wrong suggestion costs trust; a missed one costs nothing. So People asks "Same person?" instead of merging, and Clean up's Select all never picks an original or a best shot.
+5. **One hand, calm screens.** Main actions sit at the bottom within thumb reach. Each screen has one primary action; details live one tap deeper.
+
+### Every feature
+
+<details>
+<summary><b>Library and viewer</b></summary>
+
+- Timeline grouped by day with place names, pinch to change columns (3, 4, 5, 7, then months)
+- Grid, Justified and Mosaic layouts; remembered zoom level
+- Fast scroller with a date bubble; Jump to a date sheet with a heatmap; calendar view
+- Select by long-press, drag across, swipe sideways, a whole day or everything
+- Viewer: grow-from-cell open, swipe down to close, swipe up for details, deep zoom on 50 MP photos
+- Videos with a sound button and two-finger zoom; motion photos; RAW (DNG); panoramas and 360 photos
+- Lossless rotate (2-byte EXIF change) or a rotated copy, your choice
+- Copy text from a photo; read QR codes and links (asks before opening); straighten document photos
+- Slideshow, Use as wallpaper or contact, Edit with the app you choose
+- Opens photos from other apps
+</details>
+
+<details>
+<summary><b>Organise</b></summary>
+
+- Albums: new, rename, delete, pin, sort, change cover, hide from the Library
+- Album groups (a trip with Day 1 to 4 albums inside), shown as a folder card
+- Collections: one photo in many albums without copies
+- Move or copy between albums, keeping dates and location, never overwriting
+- Favourites, Videos, Recently deleted (30 days, restore, delete forever), Undo on every action
+- Edit details: date, time and place, including custom places
+- Share as ZIP, share without location
+- First-run choice of where new albums and copies go (Pictures, DCIM, own folder, phone or SD card)
+</details>
+
+<details>
+<summary><b>Smart features (all on the phone)</b></summary>
+
+- People and pets: grouped by face, named, merged, hidden, "Not this person", "Same person?" review, cover photo
+- Places: offline place names at every level (area, city, district, state), places estimated for photos without GPS, an offline world map with pins
+- Things: labels like beaches, food, dogs and documents
+- Search by thing, place, person, album, year, month, words in photos and file names, with "Top matches" first
+- Describe-it search: type "sunset at the beach" and find it, after a one-time optional download
+- WhatsApp photos recognised and dated from their file names
+</details>
+
+<details>
+<summary><b>For you</b></summary>
+
+- On this day, trips, month and year recaps, story-style memories
+- On this day notification (off by default)
+- Home-screen widgets: Memories, Person, Album, Favourites
+- Suggestions: Clean up, Protect ID photos, Storage
+</details>
+
+<details>
+<summary><b>Clean up and storage</b></summary>
+
+- Exact copies, near copies across the whole library, similar shots with a best-shot pick
+- Blurry, too dark or too bright, old screenshots, WhatsApp, big videos
+- Each set keeps an Original or Best shot; Select all suggested; Trash with confirm and Undo
+- Storage page with what takes space and what you can free
+</details>
+
+<details>
+<summary><b>Privacy</b></summary>
+
+- Private safe: encrypted on the phone, opens with fingerprint or screen lock, add photos, albums and people from inside, move out to any folder
+- ID cards: a separate encrypted bucket for ID documents, opened with the screen lock, with a review step before moving
+- Privacy PIN (4 to 8 digits) with fingerprint, growing waits after wrong guesses, Forgot PIN through the screen lock
+- Hide people and albums from everywhere; a Hidden items page behind the PIN
+- Disguise: Album can look like a Calculator, Clock, Compass, Notes, Files, Scanner, Authenticator or Workspace app, opened with the PIN
+- Private pages lock the moment you leave them
+</details>
+
+<details>
+<summary><b>Backup, updates and settings</b></summary>
+
+- Local backup to an SD card, USB drive or folder: incremental, never deletes on the drive, optional automatic backup when connected
+- In-app updates from GitHub Releases, checked by SHA-256
+- Appearance: Light, Dark (true black) or Dim, six accents (one taken from your wallpaper), three looks, five fonts; the app icon follows the accent
+- Design lab: try bottom bar styles, video controls, For you layouts, message styles and tab transitions live
+- Message time, video playback, deleting and motion settings; haptics; an option to remove animations
+- Diagnostics: crash logs that stay on the phone, exported on request
+</details>
+
+### Decisions and trade-offs
+
+| Decision | Why | Cost accepted |
+|---|---|---|
+| Sideload from GitHub with an in-app updater, Google Play later | Ship many small releases fast and get feedback from real use | Users must allow unknown apps once; Play Protect may warn |
+| Describe-it search is an optional 97 MB download, not bundled | Keeps the APK at ~48 MB for everyone, not just people who want it | A one-time download and a network call, only when asked |
+| "Same person?" questions instead of automatic merges | Mixing two people is far more painful to undo than answering a question | A few more taps for the user |
+| Clean up only suggests, and keeps originals and best shots | Deleting the wrong photo breaks trust in the whole app | Users review before anything moves to Trash |
+| Editing opens another app for now | A good editor is a product of its own; the gallery came first | One more app hop for edits |
+| A Design lab inside Settings | Try competing UI ideas on a real phone instead of arguing about them in mockups | Extra settings to maintain until choices settle |
+| Face model licensed for non-commercial use | The most accurate small model available for telling family members apart | Album has to stay free, with no ads, while it ships |
+
+### How it was built
+
+- **Design first.** A design system (colours, type, icons, motion) and an interactive prototype of every screen came before the code; the app was then checked screen by screen against it.
+- **Phased plan.** Phase 0 setup → 1 core gallery → 2 places, things and search → 3 people and clean up → 1.0 stable → 1.1.x privacy, backup and polish. 18 releases in one week (25 to 31 October 2026), each with release notes in [CHANGELOG.md](CHANGELOG.md).
+- **Measured, not guessed.** Smart features are tuned on labelled evaluation sets (face pairs, clean-up cases, describe-it queries) and scrolling on frame-timing benchmarks, before shipping.
+
+### What "good" means
+
+| Area | Target | How it's checked |
+|---|---|---|
+| Speed | Open in under 0.5 s; no dropped frames at 120/144 Hz | Macrobenchmark frame timing (P50/P90/P99) and `dumpsys gfxinfo` on a seeded 3,000-photo library |
+| People | Never mix two people | Face evaluation set: across 7,266 different-person pairs none scored above 0.39 similarity, and match thresholds sit above that |
+| Clean up | No wrong suggestions | Clean-up evaluation set of copies, crops, bursts, night shots, documents and blur |
+| Search | Relevant results first | Describe-it floor study: 28 hand-labelled queries over 70 photos |
+| Reliability | No crash loops | Crash, ANR and native-crash logs in Diagnostics; bad photos skipped automatically |
+
+### Roadmap
+
+- **Google Play release:** a Play build without the self-updater, an app bundle, the Data safety form and a privacy policy.
+- **Every screen size:** layouts for foldables and tablets.
+- **Built-in editor:** crop, adjust and markup without leaving Album.
+- **Reliability hardening** ahead of a wider audience.
 
 ---
 
