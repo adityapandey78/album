@@ -8,7 +8,7 @@ People, places, things, search, clean up and an encrypted safe, all worked out o
 ![Android 13+](https://img.shields.io/badge/Android-13%2B-3ddc84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff)
 
-**Version history:** see [CHANGELOG.md](CHANGELOG.md).
+**Try the design:** a clickable prototype of every screen lives in [`prototype/`](prototype/index.html) and runs in any browser. **Version history:** [CHANGELOG.md](CHANGELOG.md).
 
 ![Album: Library, For you, Search, Browse and Clean up](docs/screenshots/hero.png)
 
@@ -44,7 +44,7 @@ People, places, things, search, clean up and an encrypted safe, all worked out o
 | <img src="docs/screenshots/search.png" width="200" alt="Search"><br>**Describe-it search** | <img src="docs/screenshots/browse-dark.png" width="200" alt="Browse in dark mode"><br>**People, places, things** | <img src="docs/screenshots/clean-up.png" width="200" alt="Clean up"><br>**Clean up** | <img src="docs/screenshots/private-safe.png" width="200" alt="Private safe PIN"><br>**Private safe** |
 | <img src="docs/screenshots/selecting.png" width="200" alt="Selecting photos"><br>**Select** | <img src="docs/screenshots/confirm-delete.png" width="200" alt="Delete confirmation"><br>**One-hand confirm** | <img src="docs/screenshots/for-you-dark.png" width="200" alt="For you in dark mode"><br>**True-black dark mode** | <img src="docs/screenshots/settings.png" width="200" alt="Settings"><br>**Settings** |
 
-<sub>Screens are rendered from Album's interactive design prototype, the spec the app is built to. The photos in them are illustrated stand-ins, not real photos.</sub>
+<sub>Screens are rendered from Album's [interactive design prototype](prototype/index.html), the spec the app is built to. The photos in them are illustrated stand-ins, not real photos.</sub>
 
 ## Install
 
@@ -261,6 +261,7 @@ app/src/androidTest/                  on-device tests (Room DBs, gestures, safe 
 app/src/main/assets/                  bundled models (faces), GeoNames data, map data
 app/schemas/                          Room schemas, kept in git for migrations
 benchmark/                            Macrobenchmark scroll tests and the Baseline Profile generator
+prototype/                            the interactive design prototype, a single static web page
 tools/                                Python scripts that build data and models (see below)
 licenses/                             third-party licences, also shipped inside the APK
 releases/                             every released APK
@@ -281,6 +282,14 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ```
 
 Release signing reads `ALBUM_STORE_FILE` and `ALBUM_STORE_PASSWORD` from `~/.gradle/gradle.properties`. Without them the release APK is built unsigned (not installable) rather than silently signed with another key.
+
+### Prototype
+
+`prototype/index.html` is one self-contained page (React and fonts load from public CDNs), so any static host serves it. On Vercel: import the repo, set **Root Directory** to `prototype`, **Framework Preset** to Other, leave the build command empty, and deploy. Locally:
+
+```bash
+python3 -m http.server 4180 --directory prototype
+```
 
 ### Test
 
